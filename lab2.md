@@ -175,3 +175,178 @@ ___
 ### Программа lab2_6.c
 
 
+# Eng description
+### lab2_2.c program
+Let's start with qsort, since not all JPS have an array sorting function
+` qsort(arr, arrlen, sizeof(double), compar);`
+This function takes the following arguments:
+* arr - pointer to the beginning of the array to be sorted.
+* arrlen - the number of elements in the array.
+* sizeof(double) - the size of each element in the array in the case of our program, the data type is double.
+* compar - pointer to the function that will be used to compare elements.
+
+> The qsort function applies a sorting algorithm to an array using a given comparison function. It is important to note that qsort sorts the array without creating additional copies of the data.
+
+The function for qsort - compar to work, what does it do? Compares elements when sorting:
+```
+int compar(const void *a, const void *b){
+    double double_a = *((double*)a);
+    double double_b = *((double*)b);
+
+    if (double_a == double_b) return 0;
+    else if (double_a < double_b) return -1;
+    else return 1;
+} 
+```
+This function uses the principle of comparing two elements for sorting. In this case, the function takes two pointers to the elements to be compared. Since the array is of type double, we cast pointers to type double using (double*). The function first extracts the values of these elements, then compares them. If a is equal to b, 0 is returned. If a is less than b, -1 is returned. If a is greater than b, 1 is returned.
+
+Also an important feature of creating a random array in C. I implemented this using the randomArr function of the double type.
+```
+double* randomArr(int len){
+    double* arr = (double*)malloc(len * sizeof(double)); 
+
+    for(int i = 0; i < len; i++){
+        arr[i] = (double)rand() / RAND_MAX;
+    }
+
+    return arr;
+}
+```
+It would seem that it is interesting, given that we are just creating an array of random numbers, just this line `arr[i] = (double)rand() / RAND_MAX;`, namely, why do we divide by this RAND_MAX? If you didn't divide by RAND_MAX when generating random numbers, then the values in the arr array would be in the range from 0 to RAND_MAX. This means that random numbers in the array could be in the range from 0 to a very large number. At the same time, they would not be normalized in the range from 0 to 1.
+___
+### lab2_3.c program
+In the main branch of the program, as usual, I tried to use the function to output an error, namely:
+```
+if (file == NULL) {
+printf("ERROR of inputting file 1");
+        exit(EXIT_FAILURE);
+    }
+```
+But it didn't work and gave an error. Therefore, I decided to replace it with:
+```
+if (file == NULL) {
+printf("ERROR of inputting file 1");
+         return -1;
+    }
+```
+The difference is that return -1; returns the value -1 from the main function, whereas exit(EXIT_FAILURE); terminates the execution of the program with the corresponding exit code. But it's still not clear why it gave an error.
+Let's analyze the cycle separately
+```
+while (fscanf(file, "%1000s %lf", items[counter].name, &
+     items[counter].price) == 2 && counter < 100) {
+        counter++;
+    }
+```
+fscanf(file, "%1000s %lf", item[count].name,  items[counter].price):
+* fscanf is a function that reads data from the file file in the specified format. In this case, it reads a string and a floating-point number.
+* "%1000s %lf" is a format string that indicates what data is expected in the file.
+* "%1000s" - means that a string (up to 1000 characters) is expected to be read, which does not contain spaces (so it counts as one word).
+* items[count].name is the address where the read string will be saved.
+* &items[count].price is the address where the read floating point number will be stored.
+* count < 100 is a check not to go beyond the items array. We want to count no more than 100 products.
+
+So, as a result of this cycle, the program will read lines from the file in the format "product name price", where the product name does not contain spaces, and the price is a floating point number. The read data is stored in the items array. As soon as the read failed (for example, due to reaching the end of the file or an incorrect format), the loop ends.
+
+___
+### lab2_4.c program
+Structure for stack element
+```
+struct Node {
+    int data;
+    struct Node* next;
+};
+```
+Structure for the stack
+```
+struct Stack {
+    struct Node* top;
+};
+```
+Stack Initialization
+```
+struct Stack* createStack() {
+    struct Stack* newStack = (struct Stack*)malloc(sizeof(struct Stack));
+    if (newStack == NULL) {
+printf("Memory allocation error for stack\n");
+        exit(EXIT_FAILURE);
+    }
+    newStack->top = NULL;
+    return newStack;
+}
+```
+A fairly clear algorithm for functions, but still, if you do not understand or want to delve into the chain of my thoughts, I will provide descriptions of the push, pop and peek functions:
+```
+void push(struct Stack* stack, int data) {
+    struct Node* newNode = createNode(data);
+    newNode->next = stack->top;
+    stack->top = newNode;
+}
+```
+This function takes a pointer to the Stack structure and the value to be added to the stack. Then the new el points to the current top element of the stack (newNode->next = stack->top), newNode becomes the top element of the stack, in turn, the top pointer of the stack is updated to point to the new top element (stack->top = newNode). 
+```
+int pop(struct Stack* stack) {
+    if (stack->top == NULL) {
+        printf("Stack is free, can't use pop\n");
+        exit(EXIT_FAILURE);
+    }
+    struct Node* temp = stack->top;
+    int data = temp->data;
+    stack->top = temp->next;
+    free(temp);
+    return data;
+}
+```
+This function takes a pointer to the Stack structure. Checks whether the stack is empty or not. If the stack is empty, an error message is displayed. After that, a temporary temp pointer is created, which points to the top element of the stack. The value of the top element (data) is saved. The top pointer of the stack is updated to point to the next element after the top one. The memory allocated for the top element is freed using free. Then the data value is returned.
+```
+int peek(struct Stack* stack) {
+    if (stack->top == NULL) {
+        printf("Stack is free, can't use peek\n");
+        exit(EXIT_FAILURE);
+    }
+    return stack->top->data;
+}
+```
+The first 2 items, the same as the pop function, after returns the value of the top element of the stack (stack->top->data).
+___
+### lab2_5.c program
+Let's move on to the 2nd complexity of the program, while initially its complexity consisted not so much in implementation, but in understanding and drawing up a sequence of actions. According to the terms of reference, it was necessary to use functions from the lab2_4.c program, therefore, we will not stop at the functions: push and pop, but we will immediately go to the main branch of the program. Initially, I planned to use an additional function to check whether a symbol is an operator, but still did not flood the program with functions. This part of the code just assumed the role of a kind of check'er:
+```
+ char c;
+    while ((c = fgetc(file)) != EOF) {
+        if (isdigit(c)) {
+            push(stack, c - '0');
+        } else if (c == '+' || c == '-' || c == '*' || c == '/') {
+            int operand2 = pop(stack);
+            int operand1 = pop(stack);
+
+            switch (c) {
+                case '+':
+                    push(stack, operand1 + operand2);
+                    break;
+                case '-':
+                    push(stack, operand1 - operand2);
+                    break;
+                case '*':
+                    push(stack, operand1 * operand2);
+                    break;
+                case '/':
+                    push(stack, operand1 / operand2);
+                    break;
+            }
+        }
+    }
+```
+Let's analyze the questions that may have arisen at the sight of this code.
+if (isdigit(c)) {: It is checked whether the read character is a digit. If c is a digit, then the next action is to add this digit to the stack (performed using the push function).It also converts the symbolic representation of a digit into a numeric value. But if c is an operator (+, -, *, /), then we move on to the next block.
+
+`int operand2 = pop(stack);` and `int operand1 = pop(stack);`: Here two operands are extracted from the stack to perform an arithmetic operation. operand2 gets the value of the top element of the stack (the last one added), after it is extracted from the stack (using the pop function).
+
+In the file Otchet_lab2.docx one of the examples is presented. Consider an example with the expression 3 4 * 2 /:
+* The program reads '3'. This is a number, it is placed on the stack.
+* The program reads '4'. This is a number, it is also placed on the stack.
+* The program reads '*'. This is the operator. The program extracts two operands (4 and 3), performs a multiplication operation (4 * 3 = 12) and puts the result back on the stack.
+* The program reads '2'. This is a number, it is placed on the stack.
+* The program reads '/'. This is the operator. The program extracts two operands (2 and 12), performs a division operation (12/2 = 6) and puts the result back on the stack.
+* The program prints the result, which is 6.
+___
+### lab2_6.c program
