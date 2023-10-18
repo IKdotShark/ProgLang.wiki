@@ -256,7 +256,7 @@ char pop(struct Stack** stack) {
 
 * `pop(&oper);` - Извлечение из стека открывающейся скобки.
 
-* `while (oper != NULL) { printf("%c ", pop(&oper)); }` - вывод операторов
+* `while (oper != NULL) { printf("%c ", pop(&oper)); }` - вывод операторов.
 
 # Eng description
 ### lab2_2.c program
@@ -433,3 +433,87 @@ In the file Otchet_lab2.docx one of the examples is presented. Consider an examp
 * The program prints the result, which is 6.
 ___
 ### lab2_6.c program
+Perhaps the most difficult program to implement in all laboratory work. I understood that we would need the pop, seek and push functions from previously written programs, so by simply copying them, I added them to the lab2_6.c program without changes, which I regretted very much later. After 2-3 hours of trying to run the code without errors (in particular, it gave the error `Stack is free, can't use peek`) I decided to re-write the program by changing the functions.
+
+Let's compare the differences between the functions earlier and now, and then we'll move on to the main branch of the program. At a minimum, we removed the createStack function because it was unnecessary.
+* The push function in the program originally looked like this:
+```
+void push(struct Stack* stack, char data) {
+struct Node* newNode = createNode(data);
+newNode->next = stack->top;
+stack->top = newNode;
+}
+```
+* Now it looks like this:
+```
+void push(struct Stack** stack, char data) {
+struct Stack* newNode = createNode(data);
+newNode->next = *stack;
+*stack = newNode;
+}
+```
+Differences:
+* The main difference between them is that the first function expects a pointer to a Stack structure, and the second one expects a pointer to a Stack pointer.
+* When we update the pointer to Stack (*stack = newNode;), this changed information is stored in the calling function. In the first function, where we only have a pointer to Stack, changing this pointer inside the function does not affect the calling code.
+
+Why do we need this?
+In order for when we need to update the Stack pointer in the calling function, for example, when we create a stack inside a function and want it to be saved after calling the function. Thus, two asterisks ** are used when we want to be able to change the pointer from the function being called. A single asterisk * is used when the target is to access the value pointed to by the pointer.
+
+Next pop function:
+* Pop function previously
+```
+char pop(struct Stack* stack) {
+if(stack->top == NULL) {
+printf("Stack is free, can't use pop\n");
+exit(EXIT_FAILURE);
+}
+struct Node* temp = stack->top;
+char data = temp->data;
+stack->top = temp->next;
+free(temp);
+return data;
+}
+```
+The pop function in the lab2_6.c program 
+```
+char pop(struct Stack** stack) {
+if (*stack == NULL) {
+printf("Stack is free, can't use pop\n");
+exit(EXIT_FAILURE);
+}
+struct Stack* temp = *stack;
+char data = temp->data;
+*stack = temp->next;
+free(temp);
+return data;
+}
+```
+Differences:
+* Before: We pass a pointer to the Stack structure to the function.
+* After: we pass a pointer to a pointer to the Stack structure.
+
+The choice between these versions depends on how we want to change the stack pointer in the calling function. In the second version, changes to the function are saved in the calling function. This can be useful when we plan to update the pointer to the stack after the pop operation.
+
+Let's move on to the main branch, so:
+
+* `while (infixExpr[i] != '\0')` - while loop, will be executed until the end of the string in the infix expression is reached.
+
+* `char c = infixExpr[i];` - Here the character from the infix expression corresponding to the current position is assigned to the variable c.
+
+* `if (isdigit(c)) { printf("%c", c); }` - If c is a digit, then it is simply output to the console.
+
+* `else if (c == '+' || c == '-' || c == '*' || c == '/')` - If c is one of the operators (+, -, *, /), then the processing takes place inside this block.
+
+* `while (oper != NULL && (peek(oper) == '*' || peek(oper) == '/') && (c == '+' || c == '-'))` is a loop that checks the conditions for applying operator precedence rules.
+
+* `push(&oper, c);` - If none of the conditions in the previous block is met, then the operator is placed on the oper stack.
+
+* `else if (c == '(') { push(&oper, c); }` - If c is an opening parenthesis, then it is also placed on the oper stack.
+
+* `else if (c == ')') { ... }` - If c is a closing parenthesis, then processing takes place inside this block.
+
+* `while (oper != NULL && peek(oper) != '(') { ... }` - This loop extracts operators from the stack until an opening parenthesis is encountered.
+
+* `pop(&oper);` - Extraction of the opening bracket from the stack.
+
+* `while (oper != NULL) { printf("%c ", pop(&oper)); }` - operator output
