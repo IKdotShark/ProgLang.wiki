@@ -90,7 +90,7 @@ struct Stack {
 struct Stack* createStack() {
     struct Stack* newStack = (struct Stack*)malloc(sizeof(struct Stack));
     if (newStack == NULL) {
-        printf("Ошибка выделения памяти для стека\n");
+        printf("Error of getting memory for\n");
         exit(EXIT_FAILURE);
     }
     newStack->top = NULL;
