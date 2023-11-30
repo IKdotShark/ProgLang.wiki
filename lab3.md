@@ -1,4 +1,8 @@
 # Ru description
+Для компиляции требуется flex, gcc, bison, в директории ProgLang находится makefile с помощью которого можно установить все необходимое.
+Достаточно находясь в директории с этим фалом прописать `make install`. 
+
+Так же будет полезно для понимания посмотреть [Видео-курс](https://www.youtube.com/watch?v=POjnw0xEVas&list=PLIrl0f9NJZy4oOOAVPU6MyRdFjJFGtceu).
 ## lab3_1
 Нам требуется написать программу, чтобы она выводила переданный токен.
 Эта программа представляет собой простой лексический анализатор, реализованный на языке C с помощью инструмента Flex (Fast Lexical Analyser Generator). Он распознает и классифицирует различные токены во входном потоке, такие как целые числа, буквы, слова, и тд.
@@ -68,6 +72,11 @@
 Так же в makefile есть возможность удалить временные файлы командой: `make -f make_lab3_3 clean`
 
 # Eng description
+Compilation requires flex, gcc, bison, in the ProgLang directory there is a makefile with which you can install everything you need.
+It is enough to write `make install` in the directory with this file.
+
+It will also be useful for understanding to watch the [Video course](https://www.youtube.com/watch?v=POjnw0xEVas&list=PLIrl0f9NJZy4oOOAVPU6MyRdFjJFGtceu).
+
 ## lab3_1
 This program is a simple lexical analyzer implemented in C using the Flex (Fast Lexical Analyzer Generator) tool. It recognizes and categorizes different tokens in an input stream, such as integer numbers, letters, words, float/double numbers, and basic arithmetic operators.
 
