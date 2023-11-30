@@ -1,5 +1,5 @@
 # Ru description
-Для компиляции требуется flex, gcc, bison, в директории ProgLang находится makefile с помощью которого можно установить все необходимое.
+Для компиляции требуется flex, gcc, bison, в директории [ProgLang](https://github.com/IKdotShark/ProgLang) находится makefile с помощью которого можно установить все необходимое.
 Достаточно находясь в директории с этим фалом прописать `make install`. 
 
 Так же будет полезно для понимания посмотреть [Видео-курс](https://www.youtube.com/watch?v=POjnw0xEVas&list=PLIrl0f9NJZy4oOOAVPU6MyRdFjJFGtceu).
@@ -72,7 +72,7 @@
 Так же в makefile есть возможность удалить временные файлы командой: `make -f make_lab3_3 clean`
 
 # Eng description
-Compilation requires flex, gcc, bison, in the ProgLang directory there is a makefile with which you can install everything you need.
+Compilation requires flex, gcc, bison, in the [ProgLang](https://github.com/IKdotShark/ProgLang) directory there is a makefile with which you can install everything you need.
 It is enough to write `make install` in the directory with this file.
 
 It will also be useful for understanding to watch the [Video course](https://www.youtube.com/watch?v=POjnw0xEVas&list=PLIrl0f9NJZy4oOOAVPU6MyRdFjJFGtceu).
