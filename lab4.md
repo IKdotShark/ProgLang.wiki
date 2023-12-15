@@ -17,6 +17,12 @@
 
 Для выполнения работ будет полезна документация к LC3, что у мне удалось найти [LC3 Assembly Language Manual](https://people.cs.georgetown.edu/~squier/Teaching/HardwareFundamentals/LC3-trunk/docs/LC3-AssemblyManualAndExamples.pdf).
 
+## lab4_2
+
+## lab4_3
+
+## lab4_4
+
 # ENG description
 ## Installing and using the compiler
 First, let's figure out how to compile and use lc-3 code. Let's look at the easiest options.
@@ -35,3 +41,9 @@ When the program is written, select assembly or convert. Then we go to the simul
 We upload the resulting file here after compilation in the form *.obj and run the program.
 
 To carry out the work, documentation for LC3 will be useful, which I managed to find [LC3 Assembly Language Manual](https://people.cs.georgetown.edu/~squier/Teaching/HardwareFundamentals/LC3-trunk/docs/LC3-AssemblyManualAndExamples.pdf).
+
+## lab4_2
+
+## lab4_3
+
+## lab4_4
