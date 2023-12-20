@@ -2,7 +2,7 @@
 ## Установка и использование компилятора
 Первое разберемся, как компилировать и использовать код на lc-3. Рассмотрим самые легкие варианты использования и установки. 
 1. Использовать [онлайн-компилятор](https://wchargin.com/lc3web). 
-2. Установить компилятор в виде приложения. Скачиваем [LC3Tools-2.0.2.AppImage](https://github.com/chiragsakhuja/lc3tools/releases/download/v2.0.2/LC3Tools-2.0.2.AppImage). Когда загрузится заходим в свойства и ставим галочку "Разрешить выполнение фала как программы".
+2. Установить компилятор в виде приложения. Скачиваем [LC3Tools-2.0.2.AppImage](https://github.com/chiragsakhuja/lc3tools/releases/download/v2.0.2/LC3Tools-2.0.2.AppImage). Когда загрузится заходим в свойства и ставим галочку "Разрешить выполнение файла как программы".
 
 ![свойства LC3tools](https://media.discordapp.net/attachments/1090996280714604547/1183439978454331392/2023-12-10_21-07-08.png?ex=6588575e&is=6575e25e&hm=7ab5c7def0a91957f3cfd1ff401ea74c72a3be5968a75535d1cab99eefcd0615&=&format=webp&quality=lossless)
 
